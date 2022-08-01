@@ -6,5 +6,5 @@
 + [[Config within WebEngine applications]]
 + [[Automatically loading config]]
 + [[Working with the Config object]]
-+ [[Handling Config Sections]]
++ [[Working with Config Sections]]
 + [[Generating config files]]
