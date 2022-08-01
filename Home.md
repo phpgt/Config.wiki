@@ -3,3 +3,7 @@ This repository allows you to store all application configuration within an INI 
 # Table of contents
 
 + [[Example config files]]
++ [[Automatically loading config]]
++ [[Working with the Config object]]
++ [[Handling Config Sections]]
++ [[Generating config files]]
