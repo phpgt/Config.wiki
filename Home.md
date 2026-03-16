@@ -1,6 +1,6 @@
-[PHP.Gt/Config](https://php.gt/config) provides a simple way to manage application configuration with INI files, override files and environment variables. It keeps configuration grouped into named sections, gives you typed access to values, and provides tools for loading and writing config from both PHP code and the command line.
+[PHP.GT/Config](https://php.gt/config) parses INI files for managing application configuration, allowing you to override files and environment variables. It keeps configuration grouped into named sections, gives you typed access to values, and provides tools for loading and writing config from both PHP code and the command line.
 
-Configuration tends to spread quickly as applications grow. Here we can keep default values in version control, layer environment-specific overrides on top, and still hand only the relevant section of configuration to the part of the application that needs it.
+Storing application configuration in INI files allows us to keep default values in version control, layer environment-specific overrides on top, and encapsulate sections of configuration, passing data to the parts of the application that need it.
 
 The library has four main areas:
 
@@ -19,7 +19,7 @@ $config = ConfigFactory::createForProject(__DIR__);
 The `Config` object supports dot notation and typed getters.
 
 ```php
-$host = $config->get("database.host");
+$host = $config->getString("database.host");
 $port = $config->getInt("database.port");
 $debug = $config->getBool("app.debug");
 ```
@@ -30,7 +30,7 @@ Configuration can be split into logical groups, and an individual `ConfigSection
 
 ```php
 $dbConfig = $config->getSection("database");
-$password = $dbConfig?->get("password");
+$password = $dbConfig?->getString("password");
 ```
 
 ### 4. Generate or write config files
@@ -38,7 +38,7 @@ $password = $dbConfig?->get("password");
 Deployment config can be created from CI scripts using the bundled `config-generate` command, or by writing a `Config` object back to disk in PHP.
 
 ```bash
-vendor/bin/config-generate deploy "database.host=staging-db.internal"
+vendor/bin/config-generate staging "database.host=staging-db.internal"
 ```
 
 ***
