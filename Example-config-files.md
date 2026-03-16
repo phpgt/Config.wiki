@@ -47,6 +47,9 @@ secret_key=sk_live_322c5de70ec80aa99c33280b0b8516fe
 
 Only the keys that need to change have to be present. Everything else is inherited from the earlier config files.
 
+> ![NOTE]
+> It's important to not store API keys within version control. In the examples above, we're assuming the config values are placed in override files manually, or generate on-the-fly by the `config-generate` script.
+
 ## Typed values
 
 When the INI files are parsed, PHP's typed INI scanner is used. This means values such as booleans and integers are preserved rather than always being treated as plain strings.
