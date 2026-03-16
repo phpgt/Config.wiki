@@ -24,7 +24,7 @@ In this example we can see three sections:
 
 + `[app]` for application-wide settings
 + `[database]` for connection details
-+ `[stripe]` for third-party API credentials
++ `[stripe]` for payment platform API credentials
 
 The keys within a section are later accessed using dot notation such as `database.host` or `stripe.secret_key`.
 
