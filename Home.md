@@ -9,7 +9,7 @@ The library has four main areas:
 The `ConfigFactory` looks for a project's `config.ini` files, parses them, and combines them in the correct order.
 
 ```php
-use Gt\Config\ConfigFactory;
+use GT\Config\ConfigFactory;
 
 $config = ConfigFactory::createForProject(__DIR__);
 ```

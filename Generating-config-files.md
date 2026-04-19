@@ -40,16 +40,16 @@ For example:
 
 If the arguments are invalid, the command writes an error message to standard error.
 
-Within PHP, the `Generator` class throws `Gt\Config\InvalidArgumentException` when the suffix or key-value arguments are invalid.
+Within PHP, the `Generator` class throws `GT\Config\InvalidArgumentException` when the suffix or key-value arguments are invalid.
 
 ## Writing a config file in PHP
 
 If you already have a `Config` object, use `FileWriter` to write it as an INI file.
 
 ```php
-use Gt\Config\Config;
-use Gt\Config\ConfigSection;
-use Gt\Config\FileWriter;
+use GT\Config\Config;
+use GT\Config\ConfigSection;
+use GT\Config\FileWriter;
 
 $config = new Config(
 	new ConfigSection("app", [
@@ -68,7 +68,7 @@ $writer->writeIni(__DIR__ . "/config.generated.ini");
 
 Any missing directories in the pathname are created automatically.
 
-If the file cannot be written, `FileWriter` throws `Gt\Config\ConfigException`.
+If the file cannot be written, `FileWriter` throws `GT\Config\ConfigException`.
 
 ## A note on production file naming
 
@@ -96,4 +96,4 @@ This keeps the committed config readable while still allowing dynamic values at 
 
 ***
 
-If you are using this package inside the wider PHP.Gt framework, continue to [[Config within WebEngine applications]].
+If you are using this package inside the wider PHP.GT framework, continue to [[Config within WebEngine applications]].

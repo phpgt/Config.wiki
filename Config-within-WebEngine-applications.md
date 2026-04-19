@@ -1,4 +1,4 @@
-`PHP.Gt/WebEngine` uses this library to load project configuration during the request lifecycle. The framework supplies its own default config first, then your application's config files are layered on top.
+`PHP.GT/WebEngine` uses this library to load project configuration during the request lifecycle. The framework supplies its own default config first, then your application's config files are layered on top.
 
 In WebEngine, configuration is loaded with `ConfigFactory::createForProject()` using:
 
@@ -31,8 +31,8 @@ Here we can see that page logic can read individual values directly, including w
 WebEngine's default service loader can also inject the `Config` object into your own classes. This is useful when a service needs multiple values or an entire section.
 
 ```php
-use Gt\Config\Config;
-use Gt\Config\ConfigSection;
+use GT\Config\Config;
+use GT\Config\ConfigSection;
 
 class PaymentGateway {
 	public function __construct(
@@ -44,7 +44,7 @@ class PaymentGateway {
 Then in a service loader:
 
 ```php
-use Gt\Config\Config;
+use GT\Config\Config;
 
 class ServiceLoader {
 	public function __construct(

@@ -21,7 +21,7 @@ $host = $database?->get("host");
 $port = $database?->getInt("port");
 ```
 
-Like `Config`, each section also supports typed getters from `PHP.Gt/TypeSafeGetter`.
+Like `Config`, each section also supports typed getters from `PHP.GT/TypeSafeGetter`.
 
 ## Checking whether a key exists
 

@@ -1,7 +1,7 @@
 The easiest way to use this library is through `ConfigFactory`. It looks for known config files, parses each one, and combines them into a single `Config` object.
 
 ```php
-use Gt\Config\ConfigFactory;
+use GT\Config\ConfigFactory;
 
 $config = ConfigFactory::createForProject(__DIR__);
 ```

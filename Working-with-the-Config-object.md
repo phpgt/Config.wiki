@@ -5,8 +5,8 @@ The `Config` object represents the fully loaded configuration for your applicati
 Although most applications load config from INI files, the object can also be created directly in PHP.
 
 ```php
-use Gt\Config\Config;
-use Gt\Config\ConfigSection;
+use GT\Config\Config;
+use GT\Config\ConfigSection;
 
 $config = new Config(
 	new ConfigSection("app", [
@@ -35,7 +35,7 @@ If the section or key does not exist, `null` is returned.
 
 ## Typed getters
 
-The `Config` class includes the typed getter methods from `PHP.Gt/TypeSafeGetter`. This means we can ask for the shape of data we expect rather than casting everything ourselves.
+The `Config` class includes the typed getter methods from `PHP.GT/TypeSafeGetter`. This means we can ask for the shape of data we expect rather than casting everything ourselves.
 
 ```php
 $debug = $config->getBool("app.debug");
