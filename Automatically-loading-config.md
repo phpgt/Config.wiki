@@ -14,9 +14,9 @@ Files are loaded in this order:
 
 + `config.default.ini`
 + `config.ini`
-+ `config.dev.ini`
++ `config.dev.ini` or `config.development.ini`, if selected
 + `config.deploy.ini`
-+ `config.production.ini`
++ the selected staging or production file, if present
 
 Later files take priority over earlier files. Internally, each later file becomes the base configuration, and any missing values are filled from earlier files.
 
@@ -79,16 +79,27 @@ echo $config->get("database.password");
 
 Non-empty environment variable values take precedence over the INI files.
 
-## Automatic production detection
+## Selecting an environment
 
-When `config.production.ini` is part of the loaded set, the factory automatically sets `app.production=true` unless that key is already defined somewhere else.
+Only one environment file may be present in the project directory:
 
-This gives two ways to decide production mode:
+| Environment | Accepted filenames | `isProduction()` | `isStaging()` |
+| --- | --- | --- | --- |
+| Development | `config.dev.ini` or `config.development.ini` | `false` | `false` |
+| Staging | `config.stag.ini` or `config.staging.ini` | `true` | `true` |
+| Production | `config.prod.ini` or `config.production.ini` | `true` | `false` |
 
-+ define `app.production` explicitly yourself
-+ allow the presence of `config.production.ini` to imply production mode
+The factory checks filenames before parsing or merging configuration. More than one environment file throws `EnvironmentConfigurationException`, including synonym pairs such as `config.dev.ini` and `config.development.ini`. The exception names the conflicting files without exposing configuration values.
 
-The resulting `Config` object exposes this through `isProduction()`.
+`config.default.ini`, `config.ini` and `config.deploy.ini` are ordinary configuration layers and do not count as environment files. Their existing precedence is preserved: development overrides load before deploy overrides; staging and production overrides load afterwards.
+
+Without an environment file, configuration defaults to production. An explicit `[app] production=false` selects development instead. Staging always retains production behaviour. Empty environment files are valid, so an empty `config.dev.ini` is enough to select development.
+
+An explicit `app.production` value must agree with the selected environment. For example, a production or staging file combined with `production=false` throws an exception. The same rule applies to the `app_production` environment variable. Environment variables cannot silently change the environment selected by a file.
+
+The production flag accepts `true`, `false`, `1`, `0`, `yes`, `no`, `on` and `off`, ignoring case and surrounding whitespace. Invalid or blank flags throw an exception. `getBool("app.production")` follows the same rules as `isProduction()`; other boolean getters retain their usual behaviour.
+
+Do not commit development configuration containing secrets. Before deploying, remove development configuration and supply at most one production or staging file.
 
 ***
 

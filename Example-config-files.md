@@ -77,9 +77,11 @@ The factory looks for config files in a fixed order:
 
 + `config.default.ini`
 + `config.ini`
-+ `config.dev.ini`
++ one development file (`config.dev.ini` or `config.development.ini`), if selected
 + `config.deploy.ini`
-+ `config.production.ini`
++ one staging or production file, if selected
+
+Development, staging and production files are mutually exclusive, including aliases. See [[Automatically loading config]] for the complete rules.
 
 If an environment variable exists for a key, it takes precedence over the file value. Dots are replaced with underscores, so `database.password` becomes `database_password`.
 

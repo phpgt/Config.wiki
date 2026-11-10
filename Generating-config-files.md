@@ -72,14 +72,9 @@ If the file cannot be written, `FileWriter` throws `GT\Config\ConfigException`.
 
 ## A note on production file naming
 
-The CLI generator's production suffix is `prod`, which writes `config.prod.ini`.
+The CLI generator's production suffix is `prod`, which writes `config.prod.ini`. The automatic project loader recognises both `config.prod.ini` and `config.production.ini` as production configuration. Keep only one of these files: using both is a conflicting environment selection.
 
-The automatic project loader described earlier looks for `config.production.ini`.
-
-That means if you want a generated file to be picked up automatically by `ConfigFactory::createForProject()`, you should either:
-
-+ write `config.production.ini` yourself using `FileWriter`
-+ rename the generated `config.prod.ini` as part of your deployment process
+The generator also supports `dev` and `deploy`. Use `FileWriter` or create the INI file directly for other supported environment filenames, including staging.
 
 ## Typical deployment usage
 

@@ -81,7 +81,11 @@ Because of that, the most common use of this library inside WebEngine is simply 
 
 ## Production mode in WebEngine
 
-If your project includes `config.production.ini`, this library marks `app.production=true` automatically unless you have already defined `app.production` yourself. That means WebEngine code can call `isProduction()` without requiring a separate flag in most production deployments.
+WebEngine no longer needs an inherited `production=false` setting. Use an application-level `config.dev.ini` to select development explicitly. Without a development file or an explicit false production flag, Config uses production behaviour.
+
+Only one development, staging or production file may be present. Staging has `isStaging() === true` and retains `isProduction() === true`. See [[Automatically loading config]] for aliases and conflict checks.
+
+The WebEngine application-generation follow-up is tracked in [WebEngine #747](https://github.com/phpgt/WebEngine/issues/747).
 
 ***
 

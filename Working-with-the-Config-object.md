@@ -76,7 +76,9 @@ if($config->isProduction()) {
 }
 ```
 
-This checks `app.production` first. If that key was not defined manually, the factory may have set it automatically when `config.production.ini` was loaded.
+Production behaviour is the default. `isProduction()` returns `false` only in development; staging still returns `true`. Use `isDevelopment()` and `isStaging()` to distinguish those environments. `getBool("app.production")` agrees with `isProduction()`.
+
+Environment files and explicit flags must agree. See [[Automatically loading config]] for accepted filenames, aliases and conflict handling. Environment selection is retained by immutable `withMerge()` calls.
 
 ## Merging configuration objects
 
